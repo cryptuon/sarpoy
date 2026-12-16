@@ -46,7 +46,8 @@ Each table gains audit timestamps (`created_at`, `updated_at`). Use composite in
 | `/api/v1/bots/{id}` | GET/PATCH | Fetch or update metadata (creator only) |
 | `/api/v1/chats/{bot_id}` | GET | Fetch or initialize chat session |
 | `/api/v1/chats/{session_id}/messages` | POST | Submit chat message + payment proof |
-| `/api/v1/leaderboard/{type}` | GET | Aggregated creator/solver rankings |
+| `/api/v1/leaderboard/recent-solves` | GET | Recent solves from demo data (`limit` defaults to 10, maximum 50) |
+| `/api/v1/leaderboard/{board_type}` | GET | Demo rankings for `solvers` or `creators` |
 | `/api/v1/health` | GET | DB + Solana RPC diagnostics |
 | `/ws/chats/{session_id}` | WS | Real-time chat stream + payment updates |
 
