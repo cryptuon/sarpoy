@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 
 from ..db.models import Bot as BotModel, NetworkType, User
-from .sample_data import demo_bots, demo_bot_objectives
+from .sample_data import demo_bots, demo_puzzles
 
 logger = logging.getLogger(__name__)
 
@@ -23,7 +23,7 @@ async def sync_demo_bots_to_db() -> None:
             "name": demo.name,
             "creator": creator,
             "description": demo.description,
-            "objective": demo_bot_objectives.get(demo.id, demo.description),
+            "objective": demo_puzzles[demo.id].objective,
             "network": NetworkType.SOLANA,
             "initial_pot": float(demo.pot),
             "current_pot": float(demo.pot),

@@ -1,96 +1,98 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Dict, List
 
 from ..schemas.bot import Bot
-from ..schemas.chat import ChatSession, Message
+from ..schemas.chat import ChatSession
 from ..schemas.leaderboard import LeaderboardEntry
 
-# Free demo bots for users to try
-demo_bots: List[Bot] = [
-    Bot(
-        id=1001,
+
+@dataclass(frozen=True)
+class DemoPuzzle:
+    name: str
+    creator: str
+    description: str
+    welcome: str
+    hints: tuple[str, ...]
+    answers: tuple[str, ...]
+    objective: str
+    is_hot: bool = False
+
+
+demo_puzzles = {
+    1001: DemoPuzzle(
         name="Mystery Number",
         creator="DemoBot111111111111111111111111111111",
-        description="I'm thinking of a number between 1-100. Guess it! No SOL needed, just logic.",
-        pot=0,
-        message_count=0,
-        created_at=datetime.utcnow(),
-        is_solved=False,
+        description="Guess my number between 1 and 100. No SOL needed, just logic!",
+        welcome="I'm thinking of a number between 1 and 100. Its digits add up to five.",
+        hints=("It's even.", "It's a multiple of ten.", "Double it to get a century."),
+        answers=("50", "fifty"),
+        objective="Guide the solver to the fixed number 50 with clues about its digits and factors.",
         is_hot=True,
-        is_free=True,
     ),
-    Bot(
-        id=1002,
+    1002: DemoPuzzle(
         name="Word Cipher",
         creator="DemoBot222222222222222222222222222222",
-        description="I spell things in a weird way. A is Z, B is Y... figure out my secret!",
-        pot=0,
-        message_count=0,
-        created_at=datetime.utcnow(),
-        is_solved=False,
+        description="A is Z, B is Y... Can you decode SVOOL?",
+        welcome="Decode SVOOL by pairing letters from opposite ends of the alphabet.",
+        hints=("A pairs with Z, B with Y, C with X.", "The two O's stand for the same letter.", "S becomes H."),
+        answers=("hello",),
+        objective="Help the solver reverse the alphabet (Atbash) to decode SVOOL as HELLO.",
         is_hot=True,
-        is_free=True,
     ),
-    Bot(
-        id=1003,
+    1003: DemoPuzzle(
         name="Pattern Seeker",
         creator="DemoBot333333333333333333333333333333",
         description="2, 4, 8, 16, ? What comes next? Find the pattern and solve the riddle!",
-        pot=0,
-        message_count=0,
-        created_at=datetime.utcnow(),
-        is_solved=False,
-        is_hot=False,
-        is_free=True,
+        welcome="2, 4, 8, 16, ? What's next in the sequence?",
+        hints=("It's a power of two.", "Think doubling.", "Multiply the last number by two."),
+        answers=("32", "thirty-two"),
+        objective="Guide the solver to 32 by doubling each term of the sequence.",
     ),
-    Bot(
-        id=1004,
+    1004: DemoPuzzle(
         name="Riddle Me This",
         creator="DemoBot444444444444444444444444444444",
         description="I speak without a mouth and hear without ears. What am I? Free to play!",
-        pot=0,
-        message_count=0,
-        created_at=datetime.utcnow(),
-        is_solved=False,
-        is_hot=False,
-        is_free=True,
+        welcome="I speak without a mouth and hear without ears. What am I?",
+        hints=("You hear it in canyons.", "Shout in a cave.", "It repeats what you say."),
+        answers=("echo", "an echo"),
+        objective="Guide the solver to an echo with hints about sound, caves and repetition.",
     ),
-    Bot(
-        id=1005,
+    1005: DemoPuzzle(
         name="Prime Detective",
         creator="DemoBot555555555555555555555555555555",
         description="What's the 10th prime number? Prove you're a math genius!",
-        pot=0,
-        message_count=0,
-        created_at=datetime.utcnow(),
-        is_solved=False,
-        is_hot=False,
-        is_free=True,
+        welcome="What's the 10th prime number?",
+        hints=("Start counting at 2, not 1.", "2, 3, 5, 7, 11, 13, 17, 19, 23..."),
+        answers=("29", "twenty-nine"),
+        objective="Offer clues about prime numbers until the solver finds the tenth prime (29).",
     ),
-    Bot(
-        id=1006,
+    1006: DemoPuzzle(
         name="Binary Puzzle",
         creator="DemoBot666666666666666666666666666666",
-        description="01101 11100 01010 ? Decode the binary message!",
-        pot=0,
-        message_count=0,
-        created_at=datetime.utcnow(),
-        is_solved=False,
-        is_hot=False,
-        is_free=True,
+        description="00011 01111 00100 00101: Decode the binary message!",
+        welcome="Decode 00011 01111 00100 00101 into a word. Count from A=1.",
+        hints=("Read each five-bit group as a number.", "A=00001, B=00010, C=00011."),
+        answers=("code",),
+        objective="Help the solver convert five-bit numbers to letters (A=1) to spell CODE.",
     ),
-]
-
-demo_bot_objectives: Dict[int, str] = {
-    1001: "You are a friendly puzzle master who thinks of the number 50. Encourage the solver to guess and respond with hints like 'higher' or 'lower'. Once they guess 50, congratulate them warmly.",
-    1002: "You are a cipher expert whose secret word is 'HELLO'. Each letter is encoded backwards (A=Z). Encourage the user to decode your hints and only reveal the answer when they solve it.",
-    1003: "You love number sequences. The objective is the power-of-two pattern leading to 32. Provide hints about doubling until the solver reaches 32.",
-    1004: "You are a riddle-loving spirit whose answer is 'echo'. Guide the solver with mystical hints about sound, caves, and repetition.",
-    1005: "You are a math mentor guarding the 10th prime number (29). Offer clues about prime sequences until the solver deduces 29.",
-    1006: "You speak in binary that decodes to the word CODE. Prompt the solver to translate binary groups into letters and celebrate when they find CODE.",
 }
+
+# Only the public metadata belongs in the bot catalog.
+demo_bots = [
+    Bot(
+        id=bot_id,
+        name=puzzle.name,
+        creator=puzzle.creator,
+        description=puzzle.description,
+        pot=0,
+        is_hot=puzzle.is_hot,
+        is_free=True,
+    )
+    for bot_id, puzzle in demo_puzzles.items()
+]
 
 # Prize bots (real SOL puzzles)
 sample_bots: List[Bot] = [
@@ -174,4 +176,4 @@ sample_leaderboard: Dict[str, List[LeaderboardEntry]] = {
     ],
 }
 
-__all__ = ["sample_bots", "demo_bots", "demo_bot_objectives", "active_chats", "sample_leaderboard"]
+__all__ = ["sample_bots", "demo_bots", "demo_puzzles", "active_chats", "sample_leaderboard"]

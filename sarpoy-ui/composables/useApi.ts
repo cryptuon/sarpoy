@@ -57,7 +57,7 @@ export function useApi() {
 
   // Chat
   const getChat = async (botId: number) => {
-    const response = await fetch(`${baseUrl}/api/v1/chats/${botId}`)
+    const response = await fetch(`${baseUrl}/api/v1/chats/${botId}`, { credentials: 'include' })
     if (!response.ok) throw new Error('Chat not found')
     return response.json()
   }
@@ -65,6 +65,7 @@ export function useApi() {
   const sendMessage = async (botId: number, content: string, signature?: string) => {
     const response = await fetch(`${baseUrl}/api/v1/chats/${botId}/messages`, {
       method: 'POST',
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content, transaction_signature: signature })
     })
@@ -75,6 +76,7 @@ export function useApi() {
   const submitSolution = async (botId: number, solution: string, solverAddress: string, isCorrect: boolean) => {
     const response = await fetch(`${baseUrl}/api/v1/chats/${botId}/submit-solution`, {
       method: 'POST',
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ solution, solver_address: solverAddress, is_correct: isCorrect })
     })

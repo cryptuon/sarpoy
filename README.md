@@ -75,6 +75,8 @@ anchor deploy --provider.cluster devnet
 - **Solana Integration:** `SarpoyClient` class for on-chain program interaction
 - **Database:** SQLite with Aerich migrations (ready for PostgreSQL)
 
+For free demos, start with `GET /api/v1/chats/{bot_id}` and keep the session cookie for subsequent chat requests, including `POST` to `/messages` and `/submit-solution` under that path. The server checks demo answers and updates `isSolved` only on the chat. The shared `/api/v1/bots/demo` listing stays unchanged. Demo chats live in one API process; if the server restarts or an inactive chat is evicted, repeat the GET to start over.
+
 ### Solana Program (`programs/sarpoy/`)
 - **Instructions:**
   - `initialize_bot` — Create bot PDA + treasury, lock initial pot

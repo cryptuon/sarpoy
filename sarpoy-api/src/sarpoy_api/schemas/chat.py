@@ -14,6 +14,7 @@ class Message(CamelModel):
 class ChatSession(CamelModel):
     bot_id: int
     messages: list[Message]
+    is_solved: bool = False
     current_cost: float = Field(default=0.01)
 
 
