@@ -61,4 +61,4 @@ cd sarpoy-api/programs/sarpoy && anchor build && anchor test
 - Look for issues labelled [`agent-ready`](https://github.com/cryptuon/sarpoy/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready): they name the files involved and list "Done when" criteria.
 - All open work is on the roadmap board: https://github.com/orgs/cryptuon/projects/1
 - Comment on the issue to claim it, keep the PR to one issue, and link it with `Fixes #N`.
-- See `CONTRIBUTING.md` for the PR flow and `SECURITY.md` for reporting vulnerabilities privately.
+- See `CONTRIBUTING.md` for the PR flow and `SECURITY.md` for reporting security findings (public issues with the `security` label by default).

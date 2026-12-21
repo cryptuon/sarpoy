@@ -1,5 +1,8 @@
 # Sarpoy
 
+[![CI](https://github.com/cryptuon/sarpoy/actions/workflows/ci.yml/badge.svg)](https://github.com/cryptuon/sarpoy/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/cryptuon/sarpoy)](LICENSE)
+
 **[🌐 Site](https://sarpoy.cryptuon.com/) · [📚 Docs](https://docs.cryptuon.com/sarpoy/) · [🔬 Cryptuon Research](https://github.com/cryptuon)**
 
 > **Status (December 2026): early prototype, not buildable from a clean checkout yet.** The package manifests (`pyproject.toml`, `Cargo.toml`/`Anchor.toml`, `package.json`) were never committed ([#2](https://github.com/cryptuon/sarpoy/issues/2)). The Anchor program's payout instructions cannot move funds yet ([#3](https://github.com/cryptuon/sarpoy/issues/3)), and the creator alone decides who wins ([#5](https://github.com/cryptuon/sarpoy/issues/5)). Nothing is deployed and nothing is audited; do not use real funds. Open work is tracked in [issues](https://github.com/cryptuon/sarpoy/issues) and on the [roadmap board](https://github.com/orgs/cryptuon/projects/1).
