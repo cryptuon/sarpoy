@@ -186,28 +186,20 @@
 </template>
 
 <script setup lang="ts">
+import type { Bot } from '~/types/api'
+
 const stats = ref({
   activeBots: 0,
   totalVolume: '0',
   puzzlesSolved: 0
 })
 
-const featuredBots = ref<any[]>([])
-const demoBots = ref<any[]>([])
+const featuredBots = ref<Bot[]>([])
+const demoBots = ref<Bot[]>([])
 const showDemoBots = ref(false)
 const loading = ref(true)
 
 const api = useApi()
-
-const normalizeBot = (bot: any) => ({
-  id: bot.id,
-  name: bot.name,
-  description: bot.description,
-  creator: bot.creator,
-  pot: bot.pot,
-  isSolved: bot.is_solved ?? bot.isSolved ?? false,
-  messageCount: bot.message_count ?? bot.messageCount ?? 0
-})
 
 const fetchData = async () => {
   try {
@@ -219,14 +211,13 @@ const fetchData = async () => {
     ])
 
     stats.value = {
-      activeBots: statsData.activeBots ?? 0,
-      totalVolume: Number(statsData.totalVolume ?? 0).toLocaleString(),
-      puzzlesSolved: statsData.puzzlesSolved ?? 0
+      activeBots: statsData.activeBots,
+      totalVolume: statsData.totalVolume.toLocaleString(),
+      puzzlesSolved: statsData.puzzlesSolved
     }
 
-    featuredBots.value = featuredData.map(normalizeBot)
-
-    demoBots.value = demoData.map(normalizeBot)
+    featuredBots.value = featuredData
+    demoBots.value = demoData
 
     // Show demo bots if no featured bots exist
     showDemoBots.value = featuredBots.value.length === 0 && demoBots.value.length > 0
@@ -234,8 +225,7 @@ const fetchData = async () => {
     console.error('Failed to fetch homepage data:', e)
     // Fetch demo bots as fallback
     try {
-      const demoData = await api.fetchDemoBots()
-      demoBots.value = demoData.map(normalizeBot)
+      demoBots.value = await api.fetchDemoBots()
       showDemoBots.value = demoBots.value.length > 0
     } catch (demoError) {
       console.error('Failed to fetch demo bots:', demoError)
