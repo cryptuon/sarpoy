@@ -144,19 +144,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-
-// Types
-interface Bot {
-  id: number
-  name: string
-  description: string
-  creator: string
-  pot: number
-  messageCount: number
-  createdAt: string
-  isSolved: boolean
-  isFree?: boolean
-}
+import type { Bot } from '~/types/api'
 
 // State
 const search = ref('')
@@ -185,29 +173,8 @@ const fetchBots = async () => {
       api.fetchDemoBots()
     ])
 
-    bots.value = prizeBots.map((bot: any) => ({
-      id: bot.id,
-      name: bot.name,
-      description: bot.description,
-      creator: bot.creator,
-      pot: bot.pot,
-      messageCount: bot.message_count ?? bot.messageCount ?? 0,
-      createdAt: bot.created_at ?? bot.createdAt,
-      isSolved: bot.is_solved ?? bot.isSolved ?? false,
-      isFree: bot.is_free ?? bot.isFree ?? false
-    }))
-
-    demoBots.value = demoData.map((bot: any) => ({
-      id: bot.id,
-      name: bot.name,
-      description: bot.description,
-      creator: bot.creator,
-      pot: bot.pot,
-      messageCount: bot.message_count ?? bot.messageCount ?? 0,
-      createdAt: bot.created_at ?? bot.createdAt,
-      isSolved: bot.is_solved ?? bot.isSolved ?? false,
-      isFree: true
-    }))
+    bots.value = prizeBots
+    demoBots.value = demoData
 
     applySort()
 
@@ -217,18 +184,7 @@ const fetchBots = async () => {
     console.error('Failed to fetch bots:', e)
     // Try to fetch demo bots as fallback
     try {
-      const demoData = await api.fetchDemoBots()
-      demoBots.value = demoData.map((bot: any) => ({
-        id: bot.id,
-        name: bot.name,
-        description: bot.description,
-        creator: bot.creator,
-        pot: bot.pot,
-        messageCount: bot.message_count ?? bot.messageCount ?? 0,
-        createdAt: bot.created_at ?? bot.createdAt,
-        isSolved: bot.is_solved ?? bot.isSolved ?? false,
-        isFree: true
-      }))
+      demoBots.value = await api.fetchDemoBots()
       showDemoBots.value = true
     } catch (demoError) {
       console.error('Failed to fetch demo bots:', demoError)

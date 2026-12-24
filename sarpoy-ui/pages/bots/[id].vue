@@ -197,25 +197,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, nextTick, watch, computed } from 'vue'
-
-// Types
-interface Bot {
-  id: number
-  name: string
-  description: string
-  creator: string
-  pot: number
-  messageCount: number
-  createdAt: string
-  isSolved: boolean
-  isFree: boolean
-}
-
-interface Message {
-  content: string
-  isUser: boolean
-  cost: number
-}
+import type { Bot, Message } from '~/types/api'
 
 // State
 const route = useRoute()
@@ -253,18 +235,7 @@ const scrollToBottom = async () => {
 const fetchBot = async () => {
   loading.value = true
   try {
-    const botData = await api.fetchBot(botId)
-    bot.value = {
-      id: botData.id,
-      name: botData.name,
-      description: botData.description,
-      creator: botData.creator,
-      pot: botData.pot,
-      messageCount: botData.message_count,
-      createdAt: botData.created_at,
-      isSolved: botData.is_solved,
-      isFree: botData.is_free || false
-    }
+    bot.value = await api.fetchBot(botId)
   } catch (e) {
     console.error('Failed to fetch bot:', e)
     bot.value = null
@@ -273,12 +244,8 @@ const fetchBot = async () => {
   // Load chat
   try {
     const chat = await api.getChat(botId)
-    messages.value = chat.messages.map((m: any) => ({
-      content: m.content,
-      isUser: m.is_user,
-      cost: m.cost
-    }))
-    currentCost.value = chat.current_cost
+    messages.value = chat.messages
+    currentCost.value = chat.currentCost
   } catch (e) {
     console.error('Failed to fetch chat:', e)
   }
@@ -308,12 +275,8 @@ const handleSendMessage = async () => {
     const chat = await api.sendMessage(botId, content)
 
     // Update messages and cost from response
-    messages.value = chat.messages.map((m: any) => ({
-      content: m.content,
-      isUser: m.is_user,
-      cost: m.cost
-    }))
-    currentCost.value = chat.current_cost
+    messages.value = chat.messages
+    currentCost.value = chat.currentCost
 
     await scrollToBottom()
   } catch (e) {
