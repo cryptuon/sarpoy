@@ -132,7 +132,7 @@ sarpoy/
 │   ├── migrations/                  # Aerich migrations
 │   └── tests/                       # Demo and leaderboard tests
 ├── sarpoy-ui/                       # Nuxt 3 app: pages/, components/, composables/, layouts/
-├── docs/                            # Architecture, API, UI and roadmap notes
+├── documentation/docs/                            # Architecture, API, UI and roadmap notes
 └── documentation/                   # MkDocs source for docs.cryptuon.com/sarpoy
 ```
 
@@ -221,10 +221,10 @@ Full vision, milestones, and the cheapest path to production live in [ROADMAP.md
 ### Documentation
 
 Full docs live at <https://docs.cryptuon.com/sarpoy/>. Source markdown in this repo:
-[`docs/architecture.md`](docs/architecture.md) (components and data flows) ·
-[`docs/sarpoy-api.md`](docs/sarpoy-api.md) (backend stack and API reference) ·
-[`docs/sarpoy-ui.md`](docs/sarpoy-ui.md) (UX flows and state management) ·
-[`docs/roadmap.md`](docs/roadmap.md) (phased delivery plan).
+[`documentation/docs/architecture.md`](documentation/docs/architecture.md) (components and data flows) ·
+[`documentation/docs/sarpoy-api.md`](documentation/docs/sarpoy-api.md) (backend stack and API reference) ·
+[`documentation/docs/sarpoy-ui.md`](documentation/docs/sarpoy-ui.md) (UX flows and state management) ·
+[`documentation/docs/roadmap.md`](documentation/docs/roadmap.md) (phased delivery plan).
 
 ---
 
