@@ -21,6 +21,7 @@ Open a GitHub issue and include:
 
 - The commit you tested, or the release if one is available.
 - Your operating system, browser and wallet, if a wallet was involved.
+- The Solana cluster you used (for example, devnet or a local validator), if applicable.
 - Which part of the project failed, such as the API, the UI, a puzzle room or a prize pool flow.
 - The steps needed to reproduce the problem.
 - The full error message and any relevant logs.
@@ -30,7 +31,7 @@ Never post a seed phrase, private key, wallet password or other secret in an iss
 
 ## Security reports
 
-Do not report security vulnerabilities in a public issue. Follow the instructions in SECURITY.md instead.
+Do not report security vulnerabilities in a public issue. Follow the instructions in [SECURITY.md](SECURITY.md) instead.
 
 ## Contributing
 
