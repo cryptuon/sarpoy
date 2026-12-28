@@ -22,7 +22,7 @@ The design uses four Anchor instructions: `initialize_bot` creates the bot and t
 
 ## Where is the documentation?
 
-Start with the README, then the guides in the `docs` directory for architecture, the API and the UI. [ROADMAP.md](ROADMAP.md) covers the phased delivery plan.
+Start with the README, then the guides in the `documentation/docs/` directory for architecture, the API and the UI. [ROADMAP.md](ROADMAP.md) covers the phased delivery plan.
 
 ## How do I contribute?
 
