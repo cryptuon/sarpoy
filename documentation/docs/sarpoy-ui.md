@@ -44,7 +44,7 @@ Use Nuxt layouts for `default` (public) and `dashboard` (creator-only).
 - Provide a `WalletGuard` component that blocks gated routes when wallet disconnected or wrong cluster.
 - Display transaction signatures with links to Solscan/Helius Explorer.
 - Support priority fees toggle for power users.
-- Cache frequently used program IDs + PDAs from `docs/sarpoy-api.md` to avoid repeated RPC calls.
+- Cache frequently used program IDs + PDAs from [sarpoy-api.md](sarpoy-api.md) to avoid repeated RPC calls.
 
 ## Testing & Tooling
 - **Unit tests:** Vitest + Vue Testing Library for components and composables.
