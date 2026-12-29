@@ -132,8 +132,7 @@ sarpoy/
 │   ├── migrations/                  # Aerich migrations
 │   └── tests/                       # Demo and leaderboard tests
 ├── sarpoy-ui/                       # Nuxt 3 app: pages/, components/, composables/, layouts/
-├── documentation/docs/                            # Architecture, API, UI and roadmap notes
-└── documentation/                   # MkDocs source for docs.cryptuon.com/sarpoy
+└── documentation/                   # Architecture, API, UI and roadmap notes; MkDocs source for docs.cryptuon.com/sarpoy
 ```
 
 ## Contributing
