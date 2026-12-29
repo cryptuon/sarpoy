@@ -6,7 +6,7 @@ sarpoy is a prototype. Do not use real funds while testing it.
 
 ## Questions and ideas
 
-Use GitHub Discussions for usage questions, game ideas and general conversation. Check the README, docs and documentation directories first, and search existing discussions and issues before starting a new thread.
+Use GitHub Discussions for usage questions, game ideas and general conversation. Check the README and the `documentation/docs/` directory first, and search existing discussions and issues before starting a new thread.
 
 ## Before opening an issue
 
