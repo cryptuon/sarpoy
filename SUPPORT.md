@@ -31,7 +31,7 @@ Never post a seed phrase, private key, wallet password or other secret in an iss
 
 ## Security reports
 
-Do not report security vulnerabilities in a public issue. Follow the instructions in [SECURITY.md](SECURITY.md) instead.
+Follow [SECURITY.md](SECURITY.md): most findings go in a public issue with the `security` label; use a private advisory or email only if the finding must stay private.
 
 ## Contributing
 
