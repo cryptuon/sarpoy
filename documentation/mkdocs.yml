@@ -68,4 +68,5 @@ nav:
   - Components:
       - Backend API: sarpoy-api.md
       - Frontend UI: sarpoy-ui.md
-  - Roadmap: roadmap.md
+  - Roadmap: roadmap.md 
+  - Troubleshooting: troubleshooting.md
