@@ -32,8 +32,6 @@ def generate_nonce(address: str) -> str:
 def create_nonce_message(address: str, nonce: str) -> str:
     """Create the message to be signed by the wallet."""
     return f"Sign this message to authenticate with Sarpoy.\n\nNonce: {nonce}\nWallet: {address}"
-
-
 def verify_signature(address: str, nonce: str, signature: str) -> bool:
     """
     Verify that the signature matches the nonce message signed by the address.
@@ -41,26 +39,17 @@ def verify_signature(address: str, nonce: str, signature: str) -> bool:
     Args:
         address: The wallet address
         nonce: The nonce that was signed
-        signature: The base64-encoded signature
+        signature: The base58-encoded signature
 
     Returns:
         True if signature is valid, False otherwise
     """
     try:
-        # Create the expected message
         message = create_nonce_message(address, nonce)
-
-        # Verify using solders
         pubkey = Pubkey.from_string(address)
         sig = Signature.from_string(signature)
-
-        # Message must be converted to bytes and verified
-        # The message bytes are the UTF-8 encoding of the message string
-        message_bytes = message.encode("utf-8")
-
-        # Verify the signature
-        return pubkey.verify_sig(sig, message_bytes)
-    except Exception:
+        return sig.verify(bytes(pubkey), message.encode("utf-8"))
+    except ValueError:
         return False
 
 

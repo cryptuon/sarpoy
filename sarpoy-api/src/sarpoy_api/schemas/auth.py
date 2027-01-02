@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pydantic import Field
+from pydantic import Field
 from .base import CamelModel
 
 
@@ -9,12 +11,10 @@ class NonceResponse(CamelModel):
     nonce: str
     message: str
     expires_in: int  # seconds
-
-
 class VerifyRequest(CamelModel):
     """Request to verify a signed message."""
     address: str
-    signature: str
+    signature: str = Field(..., description="Base58-encoded signature")
     nonce: str
 
 
