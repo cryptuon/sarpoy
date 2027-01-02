@@ -8,9 +8,6 @@ export default defineNuxtConfig({
       title: 'Sarpoy - Solana Puzzle Arena',
       meta: [
         { name: 'description', content: 'Solve puzzles, win SOL prizes on Solana' }
-      ],
-      script: [
-        { src: 'https://cdn.tailwindcss.com' }
       ]
     }
   },
